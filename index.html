@@ -389,7 +389,7 @@
             // If server returns JSON with ok:true treat as success; otherwise rely on HTTP OK.
             const maybeOk = result.json && (result.json.ok === true || result.json.ok === 'true');
             if (maybeOk || result.ok) {
-              showStatus('Thanks — we've received your information. We’ll reach out soon.', 'success');
+              showStatus('Thanks — we have received your information. We will reach out soon.', 'success');
               // clear form fields (preserve plan selection)
               try { form.reset(); } catch(e){ /* ignore */ }
               // restore hidden plan value after reset (reset may clear hidden inputs)
