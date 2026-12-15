@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Return Suite - Are You Ready?</title>
+  <title>Are You Ready?</title>
   <style>
     :root{
       --bg:#0f1724;
@@ -193,8 +193,8 @@
     </div>
 
     <aside class="right" aria-labelledby="waitlist-title">
-      <h2 id="waitlist-title" style="margin:0 0 8px 0">Join the Pilot</h2>
-      <p class="muted-small" style="margin:0 0 12px 0">Enter your details and we'll reach out to confirm availability and next steps.</p>
+      <h2 id="waitlist-title" style="margin:0 0 8px 0">Are You Ready?</h2>
+      <p class="muted-small" style="margin:0 0 12px 0">Enter your details and we'll contact you to confirm availability and next steps.</p>
 
       <form id="waitlist-form" autocomplete="on" novalidate>
         <!-- Keep names lowercase to match backend expectations -->
@@ -222,8 +222,8 @@
         </div>
 
         <div>
-          <label for="notes">Notes (how you'll use ReturnReady)</label>
-          <textarea id="notes" name="notes" placeholder="Tell us a bit about your returns workflow (optional)"></textarea>
+          <label for="notes">Notes)</label>
+          <textarea id="notes" name="notes" placeholder="Tell us anything we should know that can help us serve you better)"></textarea>
         </div>
 
         <!-- Hidden field synced with plan cards -->
@@ -232,7 +232,7 @@
         <div class="submit" style="justify-content:space-between; align-items:center">
           <div style="flex:1">
             <div id="status" class="status" style="display:none"></div>
-            <div id="hint" class="muted-small" style="margin-top:8px">We won't share your info. By joining, you agree to receive update emails about ReturnReady.</div>
+            <div id="hint" class="muted-small" style="margin-top:8px">We won't share your info. By joining, you agree to receive update emails, calls, and/or texts.</div>
           </div>
 
           <div>
@@ -365,7 +365,7 @@
         if (!payload.email || !payload.name) {
           showStatus('Please enter your name and email.', 'error');
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Join Waitlist';
+          submitBtn.textContent = 'Sign Up';
           inFlight = false;
           return;
         }
@@ -389,7 +389,7 @@
             // If server returns JSON with ok:true treat as success; otherwise rely on HTTP OK.
             const maybeOk = result.json && (result.json.ok === true || result.json.ok === 'true');
             if (maybeOk || result.ok) {
-              showStatus('Thanks — you’re on the waitlist. We’ll reach out soon.', 'success');
+              showStatus('Thanks — we've received your information. We’ll reach out soon.', 'success');
               // clear form fields (preserve plan selection)
               try { form.reset(); } catch(e){ /* ignore */ }
               // restore hidden plan value after reset (reset may clear hidden inputs)
